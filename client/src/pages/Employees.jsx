@@ -3,6 +3,7 @@ import { dummyEmployeeData, DEPARTMENTS } from '../assets/assets'
 import { Plus, SearchIcon, X } from 'lucide-react'
 import Loading from '../components/Loading'
 import EmployeeCard from '../components/EmployeeCard'
+import EmployeeForm from '../components/EmployeeForm'
 
 const Employees = () => {
 
@@ -97,7 +98,12 @@ const Employees = () => {
               </div>
 
               <div className='p-6'>
-                <form action=""></form>
+                <EmployeeForm onSuccess={() => {
+                  setShowCreateModel(false);
+                  fetchEmployees();
+                }} onCancel={() => {
+                  setShowCreateModel(false)
+                }} />
               </div>
 
             </div>
@@ -123,7 +129,14 @@ const Employees = () => {
                 </button>
               </div>
 
-              <div className='p-6'></div>
+              <div className='p-6'>
+                <EmployeeForm initialData={editEmployee} onSuccess={() => {
+                  setEditEmployee(null);
+                  fetchEmployees();
+                }} onCancel={() => {
+                  setEditEmployee(null)
+                }} />
+              </div>
             </div>
           </div>
         )
