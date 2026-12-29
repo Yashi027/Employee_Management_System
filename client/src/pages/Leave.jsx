@@ -3,13 +3,14 @@ import { dummyLeaveData } from '../assets/assets'
 import Loading from '../components/Loading'
 import { PalmtreeIcon, PlusIcon, ThermometerIcon, UmbrellaIcon } from 'lucide-react'
 import LeaveHistory from '../components/leave/LeaveHistory'
+import ApplyLeave from '../components/leave/ApplyLeave'
 
 const Leave = () => {
   const [leaves, setLeaves] = useState([])
   const [loading, setLoading] = useState(true)
   const [showModal, setShowModal] = useState(false)
   const [isDeleted, setIsDeleted] = useState(false)
-  const isAdmin = true;
+  const isAdmin = false;
 
   const fetchLeaves = useCallback(() => {
     setLeaves(dummyLeaveData)
@@ -67,6 +68,7 @@ const Leave = () => {
         </div>
       )}
       <LeaveHistory leaves={leaves} isAdmin={isAdmin} onUpdate={fetchLeaves} />
+      <ApplyLeave open={showModal} onClose={() => setShowModal(false)} onSuccess={fetchLeaves}/>
     </div>
   )
 }
